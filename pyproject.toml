@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-brain"
+dynamic = ["version"]
+description = "A shared Markdown brain for a fleet of AI agents, built with Grok."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Hieu Phung" }]
+keywords = ["agents", "grok", "xai", "mcp", "obsidian", "markdown"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp>=2,<3",
+    "openai>=1.50",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+fleet = "fleet_brain.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lightordark151/fleet-brain"
+Documentation = "https://github.com/lightordark151/fleet-brain/blob/main/docs/protocol.md"
+Changelog = "https://github.com/lightordark151/fleet-brain/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/fleet_brain/__init__.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/demo_day.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
